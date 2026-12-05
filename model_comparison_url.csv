@@ -1,0 +1,4 @@
+Model,CV_F1_mean,CV_F1_std
+Logistic Regression,0.8239,0.007
+Linear SVM,0.8235,0.0023
+Random Forest,0.8096,0.0066

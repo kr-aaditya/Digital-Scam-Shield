@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set total = checks|length %}
+{% set nlow = checks|selectattr('level','equalto','Low')|list|length %}
+{% set nmed = checks|selectattr('level','equalto','Medium')|list|length %}
+{% set nhigh = checks|selectattr('level','equalto','High')|list|length %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div><h1 class="h2 mb-1">Hi, {{ current_user.name }}</h1><div class="text-secondary">{{ current_user.email }}</div></div>
+    <a href="{{ url_for('smart') }}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New check</a>
+  </div>
+  <div class="row g-3 mt-2">
+    {% for label, val, cls, icon in [('Total checks', total,'ic-all','bi-search'),('Low risk',nlow,'ic-low','bi-shield-check'),('Medium risk',nmed,'ic-med','bi-exclamation-triangle'),('High risk',nhigh,'ic-high','bi-exclamation-octagon')] %}
+    <div class="col-6 col-lg-3"><div class="stat-tile"><div class="ic {{ cls }}"><i class="bi {{ icon }}"></i></div>
+      <div><div class="v" data-count="{{ val }}">0</div><div class="small text-secondary">{{ label }}</div></div></div></div>
+    {% endfor %}
+  </div>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-4"><div class="panel h-100"><h5>Risk distribution</h5>
+      {% for label, n, f in [('Low',nlow,'f-low'),('Medium',nmed,'f-med'),('High',nhigh,'f-high')] %}
+      <div class="dist-row"><div class="lbl">{{ label }}</div>
+        <div class="dist-track"><div class="dist-fill {{ f }}" data-w="{{ (n*100/total)|round|int if total else 0 }}"></div></div>
+        <div class="small fw-semibold" style="width:38px">{{ (n*100/total)|round|int if total else 0 }}%</div></div>
+      {% endfor %}
+      <hr><div class="small text-secondary">By module</div>
+      {% for key, mm in MODULES.items() %}
+        <div class="d-flex justify-content-between small mt-1"><span>{{ mm.title }}</span><b>{{ checks|selectattr('module','equalto',key)|list|length }}</b></div>
+      {% endfor %}</div></div>
+    <div class="col-lg-8"><div class="panel h-100">
+      <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><h5 class="mb-0">Recent checks</h5>
+        <input id="histSearch" class="form-control form-control-sm w-auto rounded-pill px-3" placeholder="Search history"></div>
+      <div class="d-flex gap-2 mb-2">
+        <button class="chip active" data-level="all">All</button><button class="chip" data-level="low">Low</button>
+        <button class="chip" data-level="medium">Medium</button><button class="chip" data-level="high">High</button></div>
+      {% for c in checks %}
+      <a class="hist-item text-decoration-none" href="{{ url_for('result', check_id=c.id) }}" data-level="{{ c.level|lower }}" data-text="{{ c.input_text|lower|truncate(200) }}">
+        <span class="pill pill-{{ c.level|lower }}">{{ c.level }}{% if c.risk >= 0 %} · {{ '%.0f'|format(c.risk) }}%{% else %} · rules{% endif %}</span>
+        <div class="hist-text">{{ c.input_text }}<div class="small text-secondary">{{ c.module|upper }} · {{ c.created_at.strftime('%d %b %Y, %H:%M') }} UTC</div></div>
+        <i class="bi bi-chevron-right text-secondary"></i></a>
+      {% else %}
+      <div class="text-center text-secondary py-5"><i class="bi bi-shield fs-1"></i><div class="mt-2">No checks yet. Run your first scan.</div></div>
+      {% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+Model,CV_F1_mean,CV_F1_std,Test_Accuracy,Test_Precision,Test_Recall,Test_F1
+Multinomial Naive Bayes,0.8599,0.0261,0.9646,1.0,0.6949,0.82
+Logistic Regression,0.9284,0.0163,0.9735,0.8957,0.8729,0.8841
+Random Forest,0.906,0.0167,0.9735,0.9892,0.7797,0.872
+Linear SVM,0.9366,0.0095,0.9784,0.9286,0.8814,0.9043

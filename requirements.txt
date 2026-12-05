@@ -1,0 +1,15 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Flask-Login>=0.6
+Flask-WTF>=1.2
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+pillow
+opencv-python-headless
+reportlab
+gunicorn
+# optional, a second QR decoder (on Linux it also needs the system package libzbar0):
+# pyzbar

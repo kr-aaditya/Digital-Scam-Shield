@@ -1,0 +1,4 @@
+Model,CV_F1_mean,CV_F1_std,Test_Accuracy,Test_Precision,Test_Recall,Test_F1
+Logistic Regression,0.6844,0.0154,0.9656,0.5833,0.838,0.6879
+Random Forest,0.5764,0.0287,0.9755,0.971,0.4718,0.6351
+Linear SVM,0.7659,0.0117,0.9809,0.7887,0.7887,0.7887

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Digital Scam Shield{% endblock %}</title>
+  <script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-bs-theme',t)}catch(e){document.documentElement.setAttribute('data-bs-theme','light')}})()</script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg shield-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('home') }}"><i class="bi bi-shield-fill-check"></i> AI Digital Scam Shield</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint=='home' }}" href="{{ url_for('home') }}">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {{ 'active' if request.endpoint in ['check','smart'] }}" href="#" data-bs-toggle="dropdown">Scan</a>
+          <ul class="dropdown-menu border-0 shadow">
+            <li><a class="dropdown-item fw-semibold" href="{{ url_for('smart') }}"><i class="bi bi-magic"></i> Smart scan (auto-detect)</a></li>
+            <li><hr class="dropdown-divider"></li>
+            {% for key, m in MODULES.items() %}
+            <li><a class="dropdown-item" href="{{ url_for('check', module=key) }}">{{ m.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#features">Features</a></li>
+        {% if current_user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint=='profile' }}" href="{{ url_for('profile') }}">Dashboard</a></li>
+        {% endif %}
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <i class="bi bi-moon-stars-fill ico-moon"></i><i class="bi bi-sun-fill ico-sun"></i></button>
+        {% if current_user.is_authenticated %}
+          <a class="d-flex align-items-center gap-2 user-link" href="{{ url_for('profile') }}">
+            <span class="avatar">{{ current_user.name[0]|upper }}</span><span class="d-none d-lg-inline">{{ current_user.name.split()[0] }}</span></a>
+          <form method="post" action="{{ url_for('logout') }}" class="m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-3">Logout</button>
+          </form>
+        {% else %}
+          <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{{ url_for('login') }}">Login</a>
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="{{ url_for('signup') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="container mt-3">
+    {% for cat, msg in messages %}<div class="alert alert-{{ cat }} alert-dismissible fade show rounded-3">{{ msg }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}
+  </div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6"><h5 class="text-white"><i class="bi bi-shield-fill-check"></i> AI Digital Scam Shield</h5>
+        <p class="mb-0">Machine-learning checks for fake jobs, malicious links and phishing messages.</p></div>
+      <div class="col-md-3"><div class="text-white fw-semibold mb-2">Modules</div>
+        {% for key, m in MODULES.items() %}<div><a href="{{ url_for('check', module=key) }}">{{ m.title }}</a></div>{% endfor %}</div>
+      <div class="col-md-3"><div class="text-white fw-semibold mb-2">Stay safe</div>
+        <div>Never share your OTP or PIN</div><div>Verify before you pay</div><div>Report and block scammers</div></div>
+    </div>
+    <hr class="border-secondary my-4">
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

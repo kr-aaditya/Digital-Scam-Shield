@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set icons = {'job':'bi-briefcase','url':'bi-qr-code-scan','sms':'bi-chat-dots'} %}
+{% set blurbs = {'job':'Spot fake offers that ask for a fee or your documents.','url':'Scan a link, UPI payment link or QR image before you pay.','sms':'Paste a suspicious SMS and see if it is phishing.'} %}
+{% block content %}
+<section class="hero">
+  <i class="bi bi-shield-check shield-art d-none d-lg-block"></i>
+  <div class="container position-relative">
+    <h1>Stop scams before<br>they reach <span class="typing" data-words='["your wallet.","your inbox.","your job hunt.","your family."]'></span></h1>
+    <p class="mt-3">Three trained AI models check fake job offers, malicious URLs and QR codes, and phishing texts in one place.</p>
+    <div class="d-flex gap-2 mt-4">
+      <a href="{{ url_for('smart') }}" class="btn btn-glow">Start scanning</a>
+      {% if not current_user.is_authenticated %}<a href="{{ url_for('signup') }}" class="btn btn-outline-light rounded-3 px-4 py-2">Create free account</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="container pull-up">
+  <div class="row g-4">
+    {% for key, m in MODULES.items() %}
+    <div class="col-md-4"><a class="mod-card" href="{{ url_for('check', module=key) }}">
+      <div class="mod-icon"><i class="bi {{ icons[key] }}"></i></div>
+      <h4 class="h5">{{ m.title }}</h4>
+      <p class="text-secondary">{{ blurbs[key] }}</p>
+      <span class="go">Check now <i class="bi bi-arrow-right"></i></span></a></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container mt-5 pt-4" id="how">
+  <h2>How it works</h2><p class="section-sub">Three quick steps from doubt to a clear answer.</p>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="step"><div class="n">1</div><h5>Paste or upload</h5><p class="text-secondary mb-0">Add the message, link, job offer or a QR image.</p></div></div>
+    <div class="col-md-4"><div class="step"><div class="n">2</div><h5>Model analysis</h5><p class="text-secondary mb-0">A trained classifier scores the content for scam patterns.</p></div></div>
+    <div class="col-md-4"><div class="step"><div class="n">3</div><h5>Clear verdict</h5><p class="text-secondary mb-0">See the risk score, the red flags and what to do next.</p></div></div>
+  </div>
+</section>
+
+<section class="container mt-5 pt-4" id="features">
+  <h2>What you get</h2><p class="section-sub">Everything you need to decide before you click, apply or pay.</p>
+  <div class="row g-4">
+    <div class="col-md-3 feature"><i class="bi bi-link-45deg"></i><h6 class="mt-2">Link and QR checks</h6><p class="text-secondary small">Including UPI payment links.</p></div>
+    <div class="col-md-3 feature"><i class="bi bi-chat-square-text"></i><h6 class="mt-2">Message analysis</h6><p class="text-secondary small">Phishing SMS and fake job text.</p></div>
+    <div class="col-md-3 feature"><i class="bi bi-speedometer2"></i><h6 class="mt-2">Risk score</h6><p class="text-secondary small">A 0-100 score with a level.</p></div>
+    <div class="col-md-3 feature"><i class="bi bi-clock-history"></i><h6 class="mt-2">Your history</h6><p class="text-secondary small">A personal dashboard of past checks.</p></div>
+  </div>
+</section>
+
+<section class="container mt-5">
+  <div class="stat-band"><div class="row text-center g-3">
+    <div class="col-6 col-md-3"><div class="num" data-count="3">0</div>Detection modules</div>
+    <div class="col-6 col-md-3"><div class="num" data-count="9" data-suffix="+">0</div>Models compared</div>
+    <div class="col-6 col-md-3"><div class="num" data-count="100" data-suffix="%">0</div>Private to your account</div>
+    <div class="col-6 col-md-3"><div class="num" data-count="24" data-suffix="/7">0</div>Always available</div>
+  </div></div>
+</section>
+{% endblock %}

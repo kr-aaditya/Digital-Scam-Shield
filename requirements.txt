@@ -13,3 +13,4 @@ reportlab
 gunicorn
 # optional, a second QR decoder (on Linux it also needs the system package libzbar0):
 # pyzbar
+psycopg2-binary>=2.9.9

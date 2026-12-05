@@ -15,7 +15,14 @@ from models import Check, User, db
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///fraud_shield.db"
+database_url = os.environ.get("DATABASE_URL")
+
+if database_url:
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url.replace(
+        "postgres://", "postgresql://", 1
+    )
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///fraud_shield.db"
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB uploads
 CSRFProtect(app)
 db.init_app(app)

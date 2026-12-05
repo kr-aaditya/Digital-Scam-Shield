@@ -26,6 +26,8 @@ else:
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB uploads
 CSRFProtect(app)
 db.init_app(app)
+with app.app_context():
+    db.create_all()
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 app.add_template_filter(explain.highlight, "highlight")   # NEW: word highlighting on the result page

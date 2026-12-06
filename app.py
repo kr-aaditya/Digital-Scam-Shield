@@ -13,17 +13,26 @@ from ml import detect, explain, fusion, job, sms, url
 import report_pdf
 from models import Check, User, db
 
+
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
+
 database_url = os.environ.get("DATABASE_URL")
 
 if database_url:
-    app.config["SQLALCHEMY_DATABASE_URI"] = database_url.replace(
-        "postgres://", "postgresql://", 1
-    )
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+    if database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://", "postgresql+psycopg2://", 1
+        )
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 else:
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///fraud_shield.db"
-app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB uploads
+
+app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+
 CSRFProtect(app)
 db.init_app(app)
 with app.app_context():
